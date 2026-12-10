@@ -9,11 +9,13 @@
   ],
   "scripts": {
     "build": "tsc -b",
-    "clean": "rm -rf dist tsconfig.tsbuildinfo"
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "test": "vitest run"
   },
   "devDependencies": {
+    "@types/node": "^20.12.12",
     "typescript": "^5.8.2",
-    "@types/node": "^20.12.12"
+    "vitest": "^4.1.12"
   },
   "publishConfig": {
     "access": "public"

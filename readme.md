@@ -49,6 +49,16 @@ export interface LoggerInterface {
 
 If no logger is provided to a module's configuration, a minimal `ConsoleLogger` (also exported from this module) will be used by default.
 
+`ConsoleLogger` replaces the values of secret-looking metadata keys (`apiKey`, `api_key`, `key`, `token`, `password`, `secret`, `authorization`, `cookie` and similar, compared case-insensitively, including inside nested objects and arrays) with `'[REDACTED]'`, and escapes line breaks in messages so that each call writes a single line. Extra key names can be passed with `new ConsoleLogger('MyModule', { redactKeys: ['courseCode'] })`.
+
+The same logic is exported as `redact(value, extraKeys?)`, which returns a redacted copy of any object and never modifies its input. Use it if you log configuration or metadata with your own logger:
+
+```typescript
+import { redact } from 'ubc-genai-toolkit-core';
+
+myLogger.debug('Config', redact(config));
+```
+
 ### Error Handling (`ToolkitError`)
 
 The `ToolkitError` class provides a consistent structure for errors thrown by any module in the toolkit. This makes it easier for applications to handle errors reliably.
@@ -76,6 +86,8 @@ export class ToolkitError extends Error {
 -   `timestamp`: An ISO string representing when the error occurred.
 
 Specialized error classes like `ConfigurationError` and `APIError` are also available for more specific scenarios.
+
+`instanceof ToolkitError` (and its subclasses) also recognises errors created by another installed copy of this package, provided that copy also includes this check, for example when two toolkit modules depend on different versions of core.
 
 ## Usage
 
