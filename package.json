@@ -1,6 +1,6 @@
 {
   "name": "ubc-genai-toolkit-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Core module for the UBC GenAI Toolkit, providing common interfaces and utilities.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
